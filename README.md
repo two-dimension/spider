@@ -2,7 +2,7 @@
 
 批量爬取上市公司年报PDF，自动转换为TXT文本，支持多进程、批量年份处理。
 
-## 一、快速使用
+## 使用说明
 直接修改代码中 `if __name__ == '__main__':` 下方的配置参数即可运行。
 
 ```python
@@ -24,3 +24,7 @@ if __name__ == '__main__':
     TIMEOUT = 15            # 请求超时时间
     PROCESSES = None        # 多进程数量（自动分配）
     # ==========================================================
+```
+此外，在控制多进程处理时根据电脑cpu核的数目修改run函数部分对应的代码即可：
+```python
+worker_count = self.config.processes or min(cpu_count() - 8, len(tasks)) # 其中cpu_count() - num, num为你要保留的cpu核数目
